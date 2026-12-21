@@ -37,7 +37,7 @@
         </button>
 
         @auth
-            <!-- Notifications -->
+            Notifications
             <button id="notificationBtn" class="nav-icon-btn" aria-label="{{ __('messages.notifications') }}">
                 <i class="fas fa-bell"></i>
                 @php $unreadCount = auth()->user()->unreadNotifications()->count(); @endphp

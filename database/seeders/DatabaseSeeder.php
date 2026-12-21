@@ -4,11 +4,11 @@
 // database/seeders/DatabaseSeeder.php
 // ==========================================
 namespace Database\Seeders;
- 
+
 use Illuminate\Database\Seeder;
 use App\Models\{User, Company, Job, Category};
 use Illuminate\Support\{Str, Facades\Hash};
- 
+
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             'role'     => 'admin',
             'is_active'=> true,
         ]);
- 
+
         // Categories
         $categories = [
             ['name' => 'Technology',        'icon' => '💻', 'slug' => 'technology'],
@@ -32,12 +32,15 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Education',         'icon' => '📚', 'slug' => 'education'],
             ['name' => 'Engineering',       'icon' => '⚙️', 'slug' => 'engineering'],
             ['name' => 'Customer Service',  'icon' => '🤝', 'slug' => 'customer-service'],
+            
+
+
         ];
- 
+
         foreach ($categories as $cat) {
             Category::create($cat + ['is_active' => true]);
         }
- 
+
         // Sample Company
         $companyUser = User::create([
             'name'     => 'Tech Corp',
@@ -46,7 +49,7 @@ class DatabaseSeeder extends Seeder
             'role'     => 'company',
             'is_active'=> true,
         ]);
- 
+
         $company = Company::create([
             'user_id'     => $companyUser->id,
             'name'        => 'Tech Corp',
@@ -58,7 +61,7 @@ class DatabaseSeeder extends Seeder
             'is_verified' => true,
             'is_active'   => true,
         ]);
- 
+
         // Sample Jobs
         $cat = Category::where('slug', 'technology')->first();
         foreach (['Senior Laravel Developer', 'React Frontend Developer', 'DevOps Engineer'] as $i => $title) {
@@ -81,7 +84,7 @@ class DatabaseSeeder extends Seeder
                 'is_featured'     => $i === 0,
             ]);
         }
- 
+
         // Sample Seeker
         User::create([
             'name'             => 'Ahmed Ali',
@@ -94,8 +97,7 @@ class DatabaseSeeder extends Seeder
             'skills'           => ['PHP', 'Laravel', 'JavaScript', 'React', 'MySQL'],
             'is_active'        => true,
         ]);
- 
+
         $this->command->info('✅ Database seeded! Login: admin@jobportal.com / password');
     }
 }
- 

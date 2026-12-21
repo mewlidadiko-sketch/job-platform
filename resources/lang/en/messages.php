@@ -710,4 +710,197 @@ return [
  'reviews_will_appear_here'=> 'reviews will appear here ',
  'all_reviews'=>'all reviews',
  'rating_distribution'=>'rating distribution',
+ 'about'=>'About ',
+
+    
+    'reviews_for'            => 'Reviews for :name',
+    'export_reviews'         => 'Export Reviews',
+    'average_rating'         => 'Average Rating',
+    'current_month_rating'   => 'Current Month Rating',
+
+
+
+
+    'pending_review'         => 'Pending Review',
+    'approved'               => 'Approved',
+    'reply'                  => 'Reply',
+    'respond_to_review'      => 'Respond to Review',
+    'review_approved'        => 'Review approved',
+    'review_rejected'        => 'Review rejected',
+    'review_deleted'         => 'Review deleted',
+ 
+    // ── Public Companies Page ───────────────────────────────────
+'notification_marked_read'  => 'Notification marked as read',
+'notification_marked_all'   => 'All notifications marked as read',
+
+
+
+'profile_information'    => 'Profile Information',
+'avatar'                 => 'Avatar',
+'change_avatar'          => 'Change Avatar',
+'name'                   => 'Name',
+
+'data'                   => 'Data',
+'export_data'            => 'Export Data',
+
+// Preferences
+'timezone'                    => 'Timezone',
+'job_alerts'                  => 'Job Alerts',
+'job_alerts_desc'             => 'Receive notifications when jobs matching your profile are posted',
+'newsletter'                  => 'Newsletter',
+
+// Password
+'password_requirements'       => 'Password must be at least 8 characters with an uppercase letter and a number',
+
+// Notifications
+'email_notifications'         => 'Email Notifications',
+'email_notifications_desc'    => 'Receive notifications via email',
+'push_notifications'          => 'Push Notifications',
+'push_notifications_desc'     => 'Receive instant browser notifications',
+'save_notifications'          => 'Save Notification Settings',
+
+// Data
+'your_data'                   => 'Your Data',
+'export_your_data'            => 'Export Your Data',
+'export_data_desc'            => 'Download a copy of all your data stored on the platform',
+
+// Danger Zone
+'type_delete_to_confirm'      => 'Type DELETE to confirm',
+'permanently_delete_account'  => 'Permanently Delete Account',
+'about'   => 'About Us',
+'contact' => 'Contact Us',
+
+
+
+
+'recommended_jobs'      => 'Recommended Jobs',
+'recommendations_desc'  => 'Hand-picked jobs based on your skills and experience',
+'match_score'           => 'Match Score',
+
+'new_opportunities'     => 'New Opportunities',
+'skills_matched'        => 'matched skills',
+'matched_skills'        => 'Matched Skills',
+
+
+
+'live_statistics'   => 'Live Statistics',
+'powered_by_nodejs' => 'Powered by',
+
+
+'view_live' => 'View Live',
+
+
+
+
+
+'users_management'          => 'Users Management',
+'manage_all_users'          => 'Manage all users in the system',
+'companies_management'      => 'Companies Management',
+'manage_all_companies'      => 'Manage all registered companies',
+'jobs_management'           => 'Jobs Management',
+'manage_all_jobs'           => 'Manage all posted jobs',
+'broadcast_notifications'   => 'Broadcast Notifications',
+'broadcast_notifications_desc' => 'Send notifications to all users',
+'system_settings'           => 'System Settings',
+'system_settings_desc'      => 'System information and statistics',
+'system_information'        => 'System Information',
+'platform_overview'         => 'Platform Overview',
+'maintenance'               => 'Maintenance',
+ 
+'search_users'              => 'Search users...',
+'search_companies'          => 'Search companies...',
+'all_roles'                 => 'All Roles',
+'all_statuses'              => 'All Statuses',
+'all_types'                 => 'All Types',
+'admins'                    => 'Admins',
+'admin'                     => 'Admin',
+'user'                      => 'User',
+'company'                   => 'Company',
+'contact'                   => 'Contact',
+'role'                      => 'Role',
+'status'                    => 'Status',
+'joined'                    => 'Joined',
+'last_seen'                 => 'Last Seen',
+'inactive'                  => 'Inactive',
+'unverified'                => 'Unverified',
+'unverify'                  => 'Unverify',
+'verify'                    => 'Verify',
+'company_info'              => 'Company Information',
+'recent_jobs'               => 'Recent Jobs',
+'recent_applications'       => 'Recent Applications',
+'employees'                 => 'Employees',
+'founded'                   => 'Founded',
+'owner'                     => 'Owner',
+'website'                   => 'Website',
+'industry'                  => 'Industry',
+'reviews'                   => 'Reviews',
+ 
+'back_to_users'             => 'Back to Users',
+'back_to_companies'         => 'Back to Companies',
+'view'                      => 'View',
+'activate'                  => 'Activate',
+'deactivate'                => 'Deactivate',
+'feature'                   => 'Feature',
+'unfeature'                 => 'Unfeature',
+ 
+'sort_name'                 => 'By Name',
+'most_jobs'                 => 'Most Jobs',
+'most_applications'         => 'Most Applications',
+'most_views'                => 'Most Viewed',
+ 
+'no_users_found'            => 'No users found',
+'no_companies_found'        => 'No companies found',
+ 
+'user_activated'            => 'User activated',
+'user_deactivated'          => 'User deactivated',
+'user_deleted'              => 'User deleted',
+'delete_user_confirm'       => 'Are you sure you want to delete this user?',
+'cannot_disable_self'       => 'You cannot disable your own account',
+'cannot_delete_self'        => 'You cannot delete your own account',
+ 
+'company_verified'          => 'Company verified',
+'company_unverified'        => 'Company unverified',
+'company_deleted'           => 'Company deleted',
+'delete_company_confirm'    => 'Are you sure you want to delete this company?',
+ 
+'job_featured'              => 'Job featured',
+'job_unfeatured'            => 'Job unfeatured',
+'job_deleted'               => 'Job deleted',
+'delete_job_confirm'        => 'Are you sure you want to delete this job?',
+ 
+'send_notification'         => 'Send Notification',
+'target_audience'           => 'Target Audience',
+'all_users'                 => 'All Users',
+'job_seekers_only'          => 'Job Seekers Only',
+'companies_only'            => 'Companies Only',
+'notification_title_placeholder' => 'e.g., New platform update',
+'notification_body_placeholder'  => 'Type your notification message here...',
+'message'                   => 'Message',
+'action_url'                => 'Action URL',
+'optional'                  => 'Optional',
+'send_to_all'               => 'Send to All',
+'reach_everyone'            => 'Reach Everyone',
+'broadcast_info'            => 'You can send broadcast notifications to all users or a specific group. Notifications will be delivered instantly.',
+'guidelines'                => 'Guidelines',
+'guideline_1'               => 'Use clear and concise titles',
+'guideline_2'               => 'Verify information before sending',
+'guideline_3'               => 'Target the right audience precisely',
+'guideline_4'               => 'Broadcast notifications cannot be undone',
+ 
+'clear_cache'               => 'Clear Cache',
+'optimize'                  => 'Optimize',
+'run_migrations'            => 'Run Migrations',
+'live_stats'                => 'Live Statistics',
+
+
+'title'=> 'title',
+'connecting'          => 'Connecting...',
+'connected_to_server'  => 'Connected to Node.js Server',
+'disconnected'         => 'Disconnected',
+'last_update'          => 'Last update',
+'recent_jobs_live'     => 'Recent Jobs (Live)',
+
+'notification_sent_to' => 'Notification sent to :count users.',
+
+
 ];

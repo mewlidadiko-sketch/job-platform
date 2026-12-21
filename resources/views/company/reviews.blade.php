@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="page-container">
-    
+
     <!-- Header -->
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
         <div>
@@ -18,7 +18,7 @@
             <i class="fas fa-download"></i> {{ __('messages.export_reviews') }}
         </a>
     </div>
-    
+
     <!-- Stats Overview -->
     <div class="grid grid-3" style="margin-bottom:1.5rem">
         <div class="stat-card">
@@ -48,7 +48,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Rating Distribution -->
     <div class="card" style="margin-bottom:1.5rem">
         <div class="card-header">
@@ -70,20 +70,22 @@
             @endforeach
         </div>
     </div>
-    
+
     <!-- Reviews List -->
     <div class="card">
         <div class="card-header">
             <span class="card-title">{{ __('messages.all_reviews') }}</span>
         </div>
-        
+
         @forelse($reviews as $review)
         <div style="padding:1.25rem;border-bottom:1px solid var(--border)">
             <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem">
                 <div style="display:flex;align-items:center;gap:0.75rem">
-                    <div class="avatar">{{ mb_strtoupper(mb_substr($review->user->name,0,2)) }}</div>
-                    <div>
-                        <div style="font-weight:600">{{ $review->user->name }}</div>
+            {{-- الكود الجديد الصحيح --}}
+<div class="avatar">{{ mb_strtoupper(mb_substr($review->user?->name ?? 'US', 0, 2)) }}</div>
+<div>
+    <div style="font-weight:600">{{ $review->user?->name ?? 'مستخدم غير معروف' }}</div>
+
                         <div style="font-size:.75rem;color:var(--text-muted)">
                             {{ $review->created_at->format('M d, Y') }}
                         </div>
@@ -100,13 +102,13 @@
                     </span>
                 </div>
             </div>
-            
+
             @if($review->title)
             <h4 style="font-weight:600;margin-bottom:0.5rem">{{ $review->title }}</h4>
             @endif
-            
+
             <p style="color:var(--text-secondary);margin-bottom:1rem;line-height:1.5">{{ $review->comment }}</p>
-            
+
             @if($review->company_reply)
             <div style="background:var(--background-light);border-radius:var(--radius);padding:1rem;margin-top:0.75rem;border-left:3px solid var(--primary)">
                 <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem">
@@ -122,7 +124,7 @@
                     <i class="fas fa-reply"></i> {{ __('messages.reply_to_review') }}
                 </button>
             </div>
-            
+
             <!-- Reply Form (hidden by default) -->
             <div id="reply-form-{{ $review->id }}" style="display:none;margin-top:1rem">
                 <form onsubmit="submitReply(event, {{ $review->id }})">
@@ -135,7 +137,7 @@
                 </form>
             </div>
             @endif
-            
+
             <div style="display:flex;gap:0.5rem;margin-top:1rem">
                 <select onchange="updateReviewStatus({{ $review->id }}, this.value)" class="form-control" style="width:auto;font-size:.75rem;padding:.25rem .5rem">
                     <option value="approved" {{ $review->status === 'approved' ? 'selected' : '' }}>{{ __('messages.approved') }}</option>
@@ -154,7 +156,7 @@
             <p style="font-size:.875rem;color:var(--text-muted);margin-top:.5rem">{{ __('messages.reviews_will_appear_here') }}</p>
         </div>
         @endforelse
-        
+
         @if($reviews->hasPages())
         <div style="padding:1rem;border-top:1px solid var(--border)">
             {{ $reviews->links() }}
@@ -177,7 +179,7 @@ async function submitReply(event, reviewId) {
     event.preventDefault();
     const form = event.target;
     const reply = form.querySelector('textarea[name="reply"]').value;
-    
+
     try {
         const response = await fetch(`/company/reviews/${reviewId}/reply`, {
             method: 'POST',
@@ -187,9 +189,9 @@ async function submitReply(event, reviewId) {
             },
             body: JSON.stringify({ reply })
         });
-        
+
         const data = await response.json();
-        
+
         if (data.success) {
             toastr.success(data.message);
             location.reload();
@@ -211,9 +213,9 @@ async function updateReviewStatus(reviewId, status) {
             },
             body: JSON.stringify({ status })
         });
-        
+
         const data = await response.json();
-        
+
         if (data.success) {
             toastr.success(data.message);
             setTimeout(() => location.reload(), 1000);
@@ -229,7 +231,7 @@ async function deleteReview(reviewId) {
     if (!confirm('{{ __("messages.confirm_delete_review") }}')) {
         return;
     }
-    
+
     try {
         const response = await fetch(`/company/reviews/${reviewId}`, {
             method: 'DELETE',
@@ -237,7 +239,7 @@ async function deleteReview(reviewId) {
                 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
             }
         });
-        
+
         if (response.ok) {
             toastr.success('Review deleted successfully');
             setTimeout(() => location.reload(), 1000);

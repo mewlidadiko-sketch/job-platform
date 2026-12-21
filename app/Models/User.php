@@ -1,7 +1,5 @@
 <?php
-// ==========================================
-// app/Models/User.php
-// ==========================================
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -47,10 +45,14 @@ class User extends Authenticatable
         return $this->hasMany(JobApplication::class);
     }
 
-    public function savedJobs()
-    {
-        return $this->belongsToMany(Job::class, 'saved_jobs')->withTimestamps();
-    }
+ public function savedJobs()
+{
+    return $this->belongsToMany(Job::class, 'saved_jobs')->withTimestamps();
+}
+public function hasSaved(Job $job): bool
+{
+    return $this->savedJobs()->where('job_id', $job->id)->exists();
+}
 
     public function notifications()
     {
@@ -80,14 +82,11 @@ class User extends Authenticatable
         return $this->jobApplications()->where('job_id', $job->id)->exists();
     }
 
-    public function hasSaved(Job $job): bool
-    {
-        return $this->savedJobs()->where('job_id', $job->id)->exists();
-    }
+
 
     public function getRecommendedJobs(int $limit = 10)
     {
-        return app(\App\Services\JobRecommendationService::class)
+        return app(\App\Services\AI\JobRecommendationService::class)
                ->recommend($this, $limit);
     }
 }
